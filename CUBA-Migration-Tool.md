@@ -103,12 +103,16 @@ From this stage we can already see the working application with auto-generated s
 ## Step 4. First Launch
 1. At this stage we already can launch the CUBA application. Click **Run - Start application server** in the main menu
 ![Start application server](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_14.png)
+
 1. Use the **Web application** link in the bottom left corner of the Studio. The application will be opened in a new tab of your browser
 ![Web application link](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_15.png)
+
 1. The default login and password is **admin/admin**, submit the credentials and open the application
 ![Login form](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_16.png)
+
 1. Screens we have created can be accessed from the **Application** menu on top of the app
 ![Application menu](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_17.png)
+
 1. Open the **Products** screen to see how it looks with the default single screen layout.
 ![Products screen](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_18.png)
 
@@ -130,6 +134,7 @@ An example of the autocalculated attributes can also be found in the source code
 By default, when you clone the application from the GitHub repo, it is configured to use the lightweight HyperSQL Database. So, right after сlonning the application you can start it and the Studio will create the required database. However, the database will be empty, so will need to fill it up manually, using the application user interface. 
 
 If you would like to change the underlying database, CUBA Studio makes migration between different DBMS trivial: Open the **Project Properties** section - **Edit** - pick the desired **database type** from the list. The studio will generate new scripts to create the database, so you can launch your application on the selected DB. 
+
 ![Database types](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_20.png)
 
 Feel free to explore the final version of the migrated application!
