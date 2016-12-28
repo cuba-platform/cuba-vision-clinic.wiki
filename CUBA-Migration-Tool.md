@@ -44,10 +44,28 @@ In the picture below you can see how the abovementioned Products screen will loo
 ## Step 2. CUBA Project Setup
 1. Launch the CUBA Studio server (1)  and open Studio in the browser (2)
 ![CUBA Studio Server](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_4.png)
-2. Create a new project (1), input **vision-clinic** as a project name (2) and press **OK**
+1. Create a new project (1), input **vision-clinic** as a project name (2) and press **OK**
 ![Create new project](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_5.png)
-3. Open **Project properties** for editing to set up the connection to the **VisionClinic** database and fill the following fields:
+1. Open **Project properties** for editing to set up the connection to the **VisionClinic** database and fill the following fields:
+
 - **Database type** - _**Microsoft SQL Server 2012**_, or whatever you have installed (1)
 - **Database URL** - _**localhost**_, or domain name/IP of the machine with SQL Server installed (2)
 - **Database name** - _**visionclinic**_, which was created by executing the [create-db.sql](https://github.com/aleksey-stukalov/cuba-vision-clinic/blob/master/mssql-db-scripts/create-db.sql) script in step 1, item 3 (3)
 - **Database user** and **Database password** - use your SQL server credentials for the sa, or your specific admin user (4)
+![Database connection](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_6.png)
+
+Click **Test connection** (1) to check if Studio can reach the database. If you get the **Connection successful** (2) message, click **OK** (3) to save the changes
+![Test connection](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_7.png)
+
+## Step 3. Migration Tool - Data Model and CRUD UI Generation
+In this section we will generate a data model (entities) based on the database structure with a simple user interface for data manipulation.
+
+1. Switch to the **ENTITIES** tab and click the **Generate model** link. 
+1. CUBA Studio will ask you to update the database in order to create new tables required for the generic platform functionality, such as security management, audit, dynamic attributes and so on. 
+**Confirm** the update.
+![Update DB](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_8.png)
+1. Now the **GENERATE MODEL FROM DATABASE** window comes up. Here we will configure the mapping of the database tables and their columns to entities and their fields
+1. Click the **Settings** button on the top panel to configure the global mapping options. 
+In our example both frameworks track who and when created or updated records in the database, so map the predefined CUBA fields **createTs, createdBy, updateTs, updatedBy** to the corresponding system columns in the existing database, which exist in most tables: **Created, CreatedBy, Modified, ModifiedBy**.
+**RowVersion** is another system column used by LightSwitch for optimistic locking. Unfortunately, it cannot be mapped to the version column, used by the platform for the same purpose, because the types of those fields do not match. We could add another field to support [optimistic locking](https://en.wikipedia.org/wiki/Optimistic_concurrency_control) for the CUBA application, but as we have decided to avoid changing the structure of the existing tables, we will globally exclude this column from mapping.
+Click **OK**
