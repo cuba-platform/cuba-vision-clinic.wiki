@@ -60,7 +60,7 @@ Click **Test connection** (1) to check if Studio can reach the database. If you 
 ## Step 3. Migration Tool - Data Model and CRUD UI Generation
 In this section we will generate a data model (entities) based on the database structure with a simple user interface for data manipulation.
 
-1. Switch to the **ENTITIES** tab and click the **Generate model** link. 
+1. Switch to the **DATA MODEL** tab and click the **Generate model** link. 
 1. CUBA Studio will ask you to update the database in order to create new tables required for the generic platform functionality, such as security management, audit, dynamic attributes and so on. 
 **Confirm** the update.
 ![Update DB](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_8.png)
