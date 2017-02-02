@@ -43,19 +43,19 @@ In the picture below you can see how the abovementioned Products screen will loo
 
 ## Step 2. CUBA Project Setup
 1. Launch the CUBA Studio server (1)  and open Studio in the browser (2)
-![CUBA Studio Server](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_4.png)
+![CUBA Studio Server](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step2_setup_1.png)
 1. Create a new project (1), input **vision-clinic** as a project name (2) and press **OK**
-![Create new project](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_5.png)
+![Create new project](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step2_setup_2.png)
 1. Open **Project properties** for editing to set up the connection to the **VisionClinic** database and fill the following fields:
 
 - **Database type** - _**Microsoft SQL Server 2012**_, or whatever you have installed (1)
 - **Database URL** - _**localhost**_, or domain name/IP of the machine with SQL Server installed (2)
 - **Database name** - _**visionclinic**_, which was created by executing the [create-db.sql](https://github.com/aleksey-stukalov/cuba-vision-clinic/blob/master/mssql-db-scripts/create-db.sql) script in step 1, item 3 (3)
 - **Database user** and **Database password** - use your SQL server credentials for the sa, or your specific admin user (4)
-![Database connection](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_6.png)
+![Database connection](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step2_setup_3.png)
 
 Click **Test connection** (1) to check if Studio can reach the database. If you get the **Connection successful** (2) message, click **OK** (3) to save the changes
-![Test connection](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_7.png)
+![Test connection](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step2_setup_4.png)
 
 ## Step 3. Migration Tool - Data Model and CRUD UI Generation
 In this section we will generate a data model (entities) based on the database structure with a simple user interface for data manipulation.
@@ -63,25 +63,25 @@ In this section we will generate a data model (entities) based on the database s
 1. Switch to the **DATA MODEL** tab and click the **Generate model** link. 
 1. CUBA Studio will ask you to update the database in order to create new tables required for the generic platform functionality, such as security management, audit, dynamic attributes and so on. 
 **Confirm** the update.
-![Update DB](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_8.png)
+![Update DB](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step3_1.png)
 1. Now the **GENERATE MODEL FROM DATABASE** window comes up. Here we will configure the mapping of the database tables and their columns to entities and their fields
 1. Click the **Settings** button on the top panel to configure the global mapping options. 
-In our example both frameworks track who and when created or updated records in the database, so map the predefined CUBA fields **createTs, createdBy, updateTs, updatedBy** to the corresponding system columns in the existing database, which exist in most tables: **Created, CreatedBy, Modified, ModifiedBy**.
-**RowVersion** is another system column used by LightSwitch for optimistic locking. Unfortunately, it cannot be mapped to the version column, used by the platform for the same purpose, because the types of those fields do not match. We could add another field to support [optimistic locking](https://en.wikipedia.org/wiki/Optimistic_concurrency_control) for the CUBA application, but as we have decided to avoid changing the structure of the existing tables, we will globally exclude this column from mapping.
+In our example both frameworks track who and when created or updated records in the database, so map the predefined CUBA fields **createTs, createdBy, updateTs, updatedBy** to the corresponding system columns in the existing database, which exist in most tables: **Created (1), CreatedBy (2), Modified (3), ModifiedBy (4)**.
+**RowVersion (5)** is another system column used by LightSwitch for optimistic locking. Unfortunately, it cannot be mapped to the version column, used by the platform for the same purpose, because the types of those fields do not match. We could add another field to support [optimistic locking](https://en.wikipedia.org/wiki/Optimistic_concurrency_control) for the CUBA application, but as we have decided to avoid changing the structure of the existing tables, we will globally exclude this column from mapping.
 Click **OK**
-![Columns mapping](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_9.png).
+![Columns mapping](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step3_2.png).
 1. Click the **Show tables** button on the top panel to select tables that should be mapped to the entities in your application.
 Click the **Select all** button and remove **sysdiagrams** from the selection (1), as this table is a MS SQL service table, containing information about the database diagram, so it does not have any value for our application.
 Click **Next** (2)
-![Select tables](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_10.png)
+![Select tables](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step3_3.png)
 1. At this stage, we can make a fine grained mapping tune on the level of separate entities and their fields. 
 For example, by a convention all entities in CUBA should be named in singular form, mainly because Studio auto-generates default strings used in the User Interface: for example in menu items and screen names. So, we will modify entities to be called in the singular form. 
 Select the **Appointments** table - click the **Edit mapping** button - Edit the class name: **Appointment** - Click **OK**
-![Class name](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_11.png)
+![Class name](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step3_4.png)
 1. Repeat the previous action for the rest entities named in plural: **InvoiceDetails, Invoices** and **Patients**
 1. Another thing we can adjust at this stage is **Instance Name** - this is a string representation of an entity (record), that will be displayed in UI, for example, in a table cell or a dropdown list.
 Select the **Product** table - click **Edit mapping** - select the **ProductName** field in the **Instance name column** combobox - **OK**
-![Instance name](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_12.png)
+![Instance name](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step3_5.png)
 1. We will be able to modify everything later on, so no worries if we have forgotten anything or did anything wrong. Click **Next**
 1. At this stage we can automatically generate CRUD screens for the entities to be able to manipulate with data. 
 Currently CUBA offers the following standard screen templates:
@@ -94,7 +94,7 @@ Currently CUBA offers the following standard screen templates:
 _Note: Studio will support custom screen templates since the new release coming in January 2017. It is also worth mentioning that you can modify any generated screen later in Studio and IDE._
 
 Configure screens in the following way and click **Next**
-![Standard screens](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_13.png)
+![Standard screens](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step3_6.png)
 
 No update scripts have been generated for the existing tables, just as planned. Click **Save** to proceed and wait until the model and CRUD screens will be generated
 
@@ -102,19 +102,19 @@ From this stage we can already see the working application with auto-generated s
 
 ## Step 4. First Launch
 1. At this stage we already can launch the CUBA application. Click **Run - Start application server** in the main menu
-![Start application server](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_14.png)
+![Start application server](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step4_1.png)
 
-1. Use the **Web application** link in the bottom left corner of the Studio. The application will be opened in a new tab of your browser
-![Web application link](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_15.png)
+1. Use the **Web client** link in the bottom left corner of the Studio. The application will be opened in a new tab of your browser
+![Web application link](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step4_2.png)
 
 1. The default login and password is **admin/admin**, submit the credentials and open the application
-![Login form](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_16.png)
+![Login form](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step4_3.png)
 
 1. Screens we have created can be accessed from the **Application** menu on top of the app
-![Application menu](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_17.png)
+![Application menu](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step4_4.png)
 
 1. Open the **Products** screen to see how it looks with the default single screen layout.
-![Products screen](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_18.png)
+![Products screen](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step4_5.png)
 
 Of course, it will take some time to transfer the business logic and adjust the user interface, but at this stage we already have the first version of a cross-platform web application, fully based on an open source stack.
 
@@ -126,7 +126,7 @@ For example, as you may see, the **Product** screen is missing the **rebates**, 
 
 The source code of the modified [Product entity](https://github.com/aleksey-stukalov/cuba-vision-clinic/blob/master/modules/global/src/com/company/cubavisionclinic/entity/Product.java) and the [Product screen descriptor](https://github.com/aleksey-stukalov/cuba-vision-clinic/blob/master/modules/web/src/com/company/cubavisionclinic/web/product/ProductBrowse.java) can be found in the GitHub project. Note that all the modifications of the entity declaration and the screen descriptor have been generated by the CUBA Studio visual designer.
 
-![CUBA Studio screen editor](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/studio-product-screen.png)
+![CUBA Studio screen editor](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step5.png)
 
 All the hand-coded changes are documented in the [screen controller](https://github.com/aleksey-stukalov/cuba-vision-clinic/blob/master/modules/web/src/com/company/cubavisionclinic/web/product/ProductBrowse.java).
 An example of the autocalculated attributes can also be found in the source code of the **Product** entity (see the [Product#getCurrentPrice method](https://github.com/aleksey-stukalov/cuba-vision-clinic/blob/master/modules/global/src/com/company/cubavisionclinic/entity/Product.java#L114-L136) method).
@@ -137,6 +137,6 @@ By default, when you clone the application from the GitHub repo, it is configure
 
 If you would like to change the underlying database, CUBA Studio makes migration between different DBMS trivial: Open the **Project Properties** section - **Edit** - pick the desired **database type** from the list. The studio will generate new scripts to create the database, so you can launch your application on the selected DB. 
 
-![Database types](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/Screenshot_20.png)
+![Database types](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step6.png)
 
 Feel free to explore the final version of the migrated application!
