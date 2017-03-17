@@ -4,7 +4,7 @@
 
 1. [Legacy Application Overview](https://github.com/cuba-platform/cuba-vision-clinic/wiki#Legacy-Application-Overview)
 
-1. [CUBA Application](https://github.com/cuba-platform/cuba-vision-clinic/wiki#CUBA-Application)
+1. [CUBA Application](https://github.com/cuba-platform/cuba-vision-clinic/wiki/CUBA-Application)
 
 1. [Step 1. Environment Installation and Database Setup](https://github.com/cuba-platform/cuba-vision-clinic/wiki#Step1-Environment-Installation-and-Database-Setup)
 
