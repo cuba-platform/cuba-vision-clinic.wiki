@@ -1,6 +1,6 @@
 [Home](https://github.com/cuba-platform/cuba-vision-clinic/wiki/)
 
-1. [CUBA Migration Tool](#CUBA-Migration-Tool)
+1. [CUBA Migration Tool](https://github.com/cuba-platform/cuba-vision-clinic/wiki/CUBA-Migration-Tool)
 
 1. [Legacy Application Overview](https://github.com/cuba-platform/cuba-vision-clinic/wiki#Legacy-Application-Overview)
 
