@@ -8,4 +8,4 @@ We will use [CUBA Studio](https://www.cuba-platform.com/development-tools#cubast
 
 As the result, most routine operations will be handled by CUBA Studio. However, business logic along with specific screens design will be transferred to the new application manually.
 
-If you are interested only in the resulting application, scroll down to the How to Launch the Application without MSSQL section.
+If you are interested only in the resulting application, scroll down to the [How to Launch the Application without MSSQL](https://github.com/cuba-platform/cuba-vision-clinic/wiki/How-to-Launch-the-Application-without-MSSQL) section.
