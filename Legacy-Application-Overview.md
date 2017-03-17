@@ -1,4 +1,3 @@
-## [Legacy Application Overview](#Legacy-Application-Overview)
 Let's have a short overview of the “victim” application we are going migrate. We have picked the official sample project for a fictional vision clinic [published on the Microsoft website](https://msdn.microsoft.com/en-us/library/ee256749.aspx). The application is based on the Microsoft Lightswitch, which was officially [abandoned](https://blogs.msdn.microsoft.com/lightswitch/2016/10/14/lightswitch-update/) by Microsoft a few months ago.
 
 The sample is a standard 3 tier application. It demonstrates the major features of LightSwitch: creating data model, screens scaffolding and calculated attributes in entities. The Vision Clinic example stores data in two different databases, linking data between them. For simplicity, we will merge the two databases with the application tables into one. 
