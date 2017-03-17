@@ -1,4 +1,3 @@
-# CUBA Migration Tool
 This tutorial provides a step by step guide, explaining how you can migrate your legacy application to CUBA Platform with minimum efforts. 
 
 We will use [CUBA Studio](https://www.cuba-platform.com/development-tools#cubastudio) - a specialized rapid application development tool for CUBA applications. Its built-in migration tool utilizes the well known [reverse engineering](https://en.wikipedia.org/wiki/Reverse_engineering) approach. During the migration, meta-information extracted from the legacy application database will be used to complete the following steps automatically:
