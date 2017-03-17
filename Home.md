@@ -1,4 +1,4 @@
-# CUBA Migration Tool
+# [CUBA Migration Tool](#CUBA-Migration-Tool)
 This tutorial provides a step by step guide, explaining how you can migrate your legacy application to CUBA Platform with minimum efforts. 
 
 We will use [CUBA Studio](https://www.cuba-platform.com/development-tools#cubastudio) - a specialized rapid application development tool for CUBA applications. Its built-in migration tool utilizes the well known [reverse engineering](https://en.wikipedia.org/wiki/Reverse_engineering) approach. During the migration, meta-information extracted from the legacy application database will be used to complete the following steps automatically:
@@ -11,7 +11,7 @@ As the result, most routine operations will be handled by CUBA Studio. However, 
 
 If you are interested only in the resulting application, scroll down to the How to Launch the Application without MSSQL section.
 
-# Legacy Application Overview
+## [Legacy Application Overview](#Legacy-Application-Overview)
 Let's have a short overview of the “victim” application we are going migrate. We have picked the official sample project for a fictional vision clinic [published on the Microsoft website](https://msdn.microsoft.com/en-us/library/ee256749.aspx). The application is based on the Microsoft Lightswitch, which was officially [abandoned](https://blogs.msdn.microsoft.com/lightswitch/2016/10/14/lightswitch-update/) by Microsoft a few months ago.
 
 The sample is a standard 3 tier application. It demonstrates the major features of LightSwitch: creating data model, screens scaffolding and calculated attributes in entities. The Vision Clinic example stores data in two different databases, linking data between them. For simplicity, we will merge the two databases with the application tables into one. 
@@ -28,21 +28,21 @@ The application has a classic layout for enterprise software: the main menu of t
 
 If you are curious about how to develop it yourself follow [the guide](https://msdn.microsoft.com/en-us/library/ee256749.aspx) or simply [download](https://code.msdn.microsoft.com/windowsdesktop/Visual-Studio-LightSwitch-c8e92df4) it. However, we will only need its database. The database setup procedure is listed below in the corresponding section.
 
-# CUBA Application
+## [CUBA Application](#CUBA-Application)
 Looking ahead, let me announce the result we are going to achieve. We will create a fully functional Java based 3-tier application with a rich web client, that replicates the business logic and the user interface of the LightSwitch application. As it has already been mentioned, the application will not change the structure of the existing tables, so both CUBA and LightSwitch applications will be able to work simultaneously using the same database instance.
 
 In the picture below you can see how the abovementioned Products screen will look in the CUBA application, so you can compare them:
 ![CUBA application](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/CUBA-products-screen.png)
 
-# Step 1. Environment Installation and Database Setup
+## [Step 1. Environment Installation and Database Setup](#Step1-Environment-Installation-and-Database-Setup)
 1. Follow the [Installation and Setup](https://doc.cuba-platform.com/manual-6.3/setup.html) section of the CUBA Platform documentation 
 2. Download and install MS SQL Server 2012+ from the [official website](https://www.microsoft.com/en-US/download/details.aspx?id=43351). Skip this step if you already have it installed
 3. Run the [create-db.sql](https://github.com/aleksey-stukalov/cuba-vision-clinic/blob/master/mssql-db-scripts/create-db.sql) script on your MS SQL DB instance to create the **VisionClinic** database
 4. Run the [insert-data.sql](https://github.com/aleksey-stukalov/cuba-vision-clinic/blob/master/mssql-db-scripts/insert-data.sql) script for the newly created **VisionClinic** database to fill it up with test data
 5. Enable the **SQL Server and Windows Authentication** mode and **_sa_** user to login as it is shown [here](https://msdn.microsoft.com/en-us/library/ms188670.aspx). Remember the password for **_sa_**, it will be used for connecting to the database from our CUBA application
 
-# Step 2. CUBA Project Setup
-1. Launch the CUBA Studio server (1)  and open Studio in the browser (2)
+## [Step 2. CUBA Project Setup](#Step2-CUBA-Project-Setup)
+1. Launch the CUBA Studio server (1) and open Studio in the browser (2)
 ![CUBA Studio Server](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step2_setup_1.png)
 1. Create a new project (1), input **vision-clinic** as a project name (2) and press **OK**
 ![Create new project](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step2_setup_2.png)
@@ -57,7 +57,7 @@ In the picture below you can see how the abovementioned Products screen will loo
 Click **Test connection** (1) to check if Studio can reach the database. If you get the **Connection successful** (2) message, click **OK** (3) to save the changes
 ![Test connection](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step2_setup_4.png)
 
-# Step 3. Migration Tool - Data Model and CRUD UI Generation
+## [Step 3. Migration Tool - Data Model and CRUD UI Generation](#Step3-Migration-Tool-Data-Model-and-CRUD-UI-Generation)
 In this section we will generate a data model (entities) based on the database structure with a simple user interface for data manipulation.
 
 1. Switch to the **DATA MODEL** tab and click the **Generate model** link. 
@@ -100,7 +100,7 @@ No update scripts have been generated for the existing tables, just as planned. 
 
 From this stage we can already see the working application with auto-generated standard UI.
 
-# Step 4. First Launch
+## [Step 4. First Launch](#Step4-First-Launch)
 1. At this stage we already can launch the CUBA application. Click **Run - Start application server** in the main menu
 ![Start application server](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step4_1.png)
 
@@ -118,7 +118,7 @@ From this stage we can already see the working application with auto-generated s
 
 Of course, it will take some time to transfer the business logic and adjust the user interface, but at this stage we already have the first version of a cross-platform web application, fully based on an open source stack.
 
-# Further Development
+## [Further Development](#Further-Development)
 
 Now you have the full freedom to enhance your application further. CUBA Platform doesn't restrict modifications of the generated source code and even the source code of the platform. You can also integrate any 3rd party technology existing in the vast Java universe.
 
@@ -131,7 +131,7 @@ The source code of the modified [Product entity](https://github.com/aleksey-stuk
 All the hand-coded changes are documented in the [screen controller](https://github.com/aleksey-stukalov/cuba-vision-clinic/blob/master/modules/web/src/com/company/cubavisionclinic/web/product/ProductBrowse.java).
 An example of the autocalculated attributes can also be found in the source code of the **Product** entity (see the [Product#getCurrentPrice method](https://github.com/aleksey-stukalov/cuba-vision-clinic/blob/master/modules/global/src/com/company/cubavisionclinic/entity/Product.java#L114-L136) method).
 
-# How to Launch the Application without MSSQL
+## [How to Launch the Application without MSSQL](#How-to-Launch-the-Application-without-MSSQL)
 
 By default, when you clone the application from the GitHub repo, it is configured to use the lightweight HyperSQL Database. So, right after сlonning the application you can start it and the Studio will create the required database. However, the database will be empty, so will need to fill it up manually, using the application user interface. 
 
