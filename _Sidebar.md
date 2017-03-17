@@ -6,15 +6,15 @@
 
 1. [CUBA Application](https://github.com/cuba-platform/cuba-vision-clinic/wiki/CUBA-Application)
 
-1. [Step 1. Environment Installation and Database Setup](https://github.com/cuba-platform/cuba-vision-clinic/wiki#Step1-Environment-Installation-and-Database-Setup)
+1. [Step 1. Environment Installation and Database Setup](https://github.com/cuba-platform/cuba-vision-clinic/wiki/Step-1)
 
-1. [Step 2. CUBA Project Setup](https://github.com/cuba-platform/cuba-vision-clinic/wiki#Step2-CUBA-Project-Setup)
+1. [Step 2. CUBA Project Setup](https://github.com/cuba-platform/cuba-vision-clinic/wiki/Step-2)
 
-1. [Step 3. Migration Tool - Data Model and CRUD UI Generation](https://github.com/cuba-platform/cuba-vision-clinic/wiki#Step3-Migration-Tool-Data-Model-and-CRUD-UI-Generation)
+1. [Step 3. Migration Tool - Data Model and CRUD UI Generation](https://github.com/cuba-platform/cuba-vision-clinic/wiki/Step-3)
 
-1. [Step 4. First Launch](https://github.com/cuba-platform/cuba-vision-clinic/wiki#Step4-First-Launch)
+1. [Step 4. First Launch](https://github.com/cuba-platform/cuba-vision-clinic/wiki/Step-4)
 
-1. [Further Development](https://github.com/cuba-platform/cuba-vision-clinic/wiki#Further-Development)
+1. [Further Development](https://github.com/cuba-platform/cuba-vision-clinic/wiki/Further-Development)
 
-1. [How to Launch the Application without MSSQL](https://github.com/cuba-platform/cuba-vision-clinic/wiki#How-to-Launch-the-Application-without-MSSQL)
+1. [How to Launch the Application without MSSQL](https://github.com/cuba-platform/cuba-vision-clinic/wiki/How-to-Launch-the-Application-without-MSSQL)
 
