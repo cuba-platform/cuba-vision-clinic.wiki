@@ -13,3 +13,5 @@
 
 Click **Test connection** (1) to check if Studio can reach the database. If you get the **Connection successful** (2) message, click **OK** (3) to save the changes
 ![Test connection](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step2_setup_4.png)
+
+[next →](Step-3)
