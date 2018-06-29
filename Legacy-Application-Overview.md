@@ -13,3 +13,5 @@ Let's have a look at the user interface of the Lightswitch application, taking i
 The application has a classic layout for enterprise software: the main menu of the application is on top of the main screen; screens are opened as tabs in the same window.
 
 If you are curious about how to develop it yourself follow [the guide](https://msdn.microsoft.com/en-us/library/ee256749.aspx) or simply [download](https://code.msdn.microsoft.com/windowsdesktop/Visual-Studio-LightSwitch-c8e92df4) it. However, we will only need its database. The database setup procedure is listed below in the corresponding section.
+
+[next →](CUBA-Application)
