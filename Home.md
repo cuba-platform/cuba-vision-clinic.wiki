@@ -11,3 +11,13 @@ We will use [CUBA Studio](https://www.cuba-platform.com/development-tools#cubast
 As the result, most routine operations will be handled by CUBA Studio. However, business logic along with specific screens design will be transferred to the new application manually.
 
 If you are interested only in the resulting application, scroll down to the [How to Launch the Application without MSSQL](https://github.com/cuba-platform/cuba-vision-clinic/wiki/How-to-Launch-the-Application-without-MSSQL) section.
+
+## Content
+1. [Legacy Application Overview](Legacy-Application-Overview)
+1. [CUBA Application](CUBA-Application)
+1. [Step 1. Environment Installation and Database Setup](Step-1)
+1. [Step 2. CUBA Project Setup](Step-2)
+1. [Step 3. Migration Tool - Data Model and CRUD UI Generation](Step-3)
+1. [Step 4. The first Launch](Step-4)
+1. [Further Development](Further-Development)
+1. [How-to-Launch-the-Application-without-MSSQL](How-to-Launch-the-Application-without-MSSQL)
