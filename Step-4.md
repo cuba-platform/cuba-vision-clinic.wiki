@@ -15,3 +15,5 @@
 ![Products screen](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/step4_5.png)
 
 Of course, it will take some time to transfer the business logic and adjust the user interface, but at this stage we already have the first version of a cross-platform web application, fully based on an open source stack.
+
+[next →](Further-Development)
