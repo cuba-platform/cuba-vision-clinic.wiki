@@ -2,3 +2,5 @@ Looking ahead, let me announce the result we are going to achieve. We will creat
 
 In the picture below you can see how the abovementioned Products screen will look in the CUBA application, so you can compare them:
 ![CUBA application](https://github.com/cuba-platform/cuba-vision-clinic/blob/master/screenshots/CUBA-products-screen.png)
+
+[next →](Step-1)
