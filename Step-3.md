@@ -40,3 +40,5 @@ Configure screens in the following way and click **Next**
 No update scripts have been generated for the existing tables, just as planned. Click **Save** to proceed and wait until the model and CRUD screens will be generated
 
 From this stage we can already see the working application with auto-generated standard UI.
+
+[next →](Step-4)
