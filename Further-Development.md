@@ -8,3 +8,5 @@ The source code of the modified [Product entity](https://github.com/aleksey-stuk
 
 All the hand-coded changes are documented in the [screen controller](https://github.com/aleksey-stukalov/cuba-vision-clinic/blob/master/modules/web/src/com/company/cubavisionclinic/web/product/ProductBrowse.java).
 An example of the autocalculated attributes can also be found in the source code of the **Product** entity (see the [Product#getCurrentPrice method](https://github.com/aleksey-stukalov/cuba-vision-clinic/blob/master/modules/global/src/com/company/cubavisionclinic/entity/Product.java#L114-L136) method).
+
+[next →](How-to-Launch-the-Application-without-MSSQL)
